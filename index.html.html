@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #0e0e0e;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .wrap {
+      min-height: 100dvh;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #161616;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .slide.active { opacity: 1; }
+    .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      border: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    .dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+    }
+    .dot.active { background: #fff; width: 20px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #25d366;
+      color: #08120c;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="slider" id="slider">
+      <img class="slide active" src="bolsa-azul.jpg" alt="" />
+      <img class="slide" src="bolsa-amarela.jpg" alt="" />
+      <img class="slide" src="bolsa-terracota.jpg" alt="" />
+      <img class="slide" src="bolsa-caramelo.jpg" alt="" />
+      <button class="nav prev" type="button" aria-label="Anterior">‹</button>
+      <button class="nav next" type="button" aria-label="Próxima">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <a class="btn" href="https://wa.me/5543984440184?text=Oi!%20Quero%20chamar%20no%20WhatsApp." target="_blank" rel="noopener">
+      Chamar no WhatsApp
+    </a>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsWrap = document.getElementById('dots');
+    let idx = 0;
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.type = 'button';
+      d.addEventListener('click', () => go(i));
+      dotsWrap.appendChild(d);
+    });
+
+    const dots = [...dotsWrap.children];
+
+    function go(i) {
+      slides[idx].classList.remove('active');
+      dots[idx].classList.remove('active');
+      idx = (i + slides.length) % slides.length;
+      slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
+    }
+
+    document.querySelector('.prev').addEventListener('click', () => go(idx - 1));
+    document.querySelector('.next').addEventListener('click', () => go(idx + 1));
+    setInterval(() => go(idx + 1), 2800);
+  </script>
+</body>
+</html>
